@@ -13,6 +13,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -22,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import com.ianisraelmanalo.materiallll.ui.components.KitButton
 import com.ianisraelmanalo.materiallll.ui.components.KitButtonStyle
 import com.ianisraelmanalo.materiallll.ui.components.KitCard
+import com.ianisraelmanalo.materiallll.ui.components.KitRatingBar
 import com.ianisraelmanalo.materiallll.ui.components.KitTextField
 import com.ianisraelmanalo.materiallll.ui.components.Status
 import com.ianisraelmanalo.materiallll.ui.components.StatusChip
@@ -35,6 +37,7 @@ fun ComponentShowcaseScreen(
     var name by rememberSaveable { mutableStateOf("") }
     var expanded by rememberSaveable { mutableStateOf(false) }
     var status by rememberSaveable { mutableStateOf(Status.Pending) }
+    var rating by rememberSaveable { mutableIntStateOf(4) }
     val dynamicSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
     Scaffold(modifier = modifier) { padding ->
@@ -66,6 +69,10 @@ fun ComponentShowcaseScreen(
                 })
                 KitButton("Reset", onClick = { status = Status.Pending }, style = KitButtonStyle.Outlined)
             }
+            KitRatingBar(
+                rating = rating,
+                onRatingChange = { rating = it }
+            )
             KitCard(
                 title = "Lab 2-D",
                 subtitle = "Tap to see details",
